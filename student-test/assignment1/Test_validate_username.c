@@ -14,9 +14,39 @@
 */
 void test_validate_my_username()
 {
-    /**
-     * TODO: Replace the line below with your code here as described above to verify your /conf/username.txt 
-     * config file and my_username() functions are setup properly
-     */
-    TEST_ASSERT_TRUE_MESSAGE(false,"AESD students, please fix me!");
+    int i = 0;
+    int compare_result = 1;
+
+    char* conf_username = malloc_username_from_conf_file();
+    const char* my_user = my_username();
+
+    TEST_ASSERT_TRUE_MESSAGE(conf_username != NULL, "conf file username is NULL");
+    TEST_ASSERT_TRUE_MESSAGE(my_user != NULL, "my_username() returned NULL");
+
+    // Remove newline at end of conf_username if present
+    int len = strlen(conf_username);
+    if (len > 0 && conf_username[len-1] == '\n')
+        conf_username[len-1] = '\0';
+
+    // Character-by-character comparison
+    for (i = 0; my_user[i] != '\0' && conf_username[i] != '\0'; i++)
+    {
+        if (my_user[i] != conf_username[i])
+        {
+            compare_result = 0;
+            break;
+        }
+    }
+
+    // Check lengths
+    if (my_user[i] != conf_username[i])
+    {
+        compare_result = 0;
+    }
+
+    free(conf_username);
+    
+    TEST_ASSERT_TRUE_MESSAGE(compare_result, "AESD students, please fix me!");
 }
+
+
